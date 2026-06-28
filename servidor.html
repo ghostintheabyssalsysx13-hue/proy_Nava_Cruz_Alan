@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head> 
+	<meta charset="UTF-8">
+	<title>"Proyecto sobre Prevención de la Drogadicción"</title>
+    <style>
+        /* Paleta de colores y estilos visuales basados en la estructura exacta */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+        }
+        .contenedor {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Encabezado */
+        .encabezado {
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 20px 0;
+            border-bottom: 4px solid #991b1b;
+        }
+        .encabezado .contenedor {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo img {
+            max-height: 50px;
+            filter: brightness(0) invert(1);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        nav ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: #f87171;
+        }
+        /* Presentación */
+        .presentacion {
+            background-color: #1e293b;
+            color: #ffffff;
+            padding: 60px 0;
+            text-align: left;
+        }
+        .presentacion .contenedor {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .introduccion-presentacion h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            color: #ef4444;
+        }
+        .introduccion-presentacion h1 span {
+            color: #ffffff;
+            font-size: 1.8rem;
+            display: block;
+            margin-top: 5px;
+        }
+        .aprender-mas {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background-color: #991b1b;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .aprender-mas:hover {
+            background-color: #b91c1c;
+        }
+        .presentacion img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        /* Acceso Rápido / Servicios */
+        .acceso-rapido {
+            background-color: #ffffff;
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .acceso-rapido h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            color: #0f172a;
+        }
+        .acceso-rapido ul {
+            list-style: none;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .acceso-rapido figure {
+            max-width: 200px;
+        }
+        .acceso-rapido figure img {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 10px;
+        }
+        .acceso-rapido figcaption h3 a {
+            color: #1e293b;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.2s;
+        }
+        .acceso-rapido figcaption h3 a:hover {
+            color: #991b1b;
+        }
+        /* Bloque Contenido */
+        .bloque-contenido {
+            padding: 50px 0;
+        }
+        .bloque-contenido .contenedor {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .articulos {
+            flex: 2;
+            min-width: 300px;
+        }
+        .articulos h2 {
+            font-size: 1.8rem;
+            color: #0f172a;
+            margin-bottom: 30px;
+            border-left: 5px solid #991b1b;
+            padding-left: 15px;
+        }
+        article {
+            background: #ffffff;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        article img {
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        article h1 a {
+            color: #991b1b;
+            text-decoration: none;
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+        article h1 a:hover {
+            text-decoration: underline;
+        }
+        article p {
+            margin-bottom: 15px;
+            color: #475569;
+            text-align: justify;
+        }
+        /* Complementario / Sidebar */
+        .complementario {
+            flex: 1;
+            min-width: 250px;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+        .complementario h2 {
+            font-size: 1.3rem;
+            color: #0f172a;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .complementario ul {
+            list-style: none;
+        }
+        .complementario ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .complementario ul li a {
+            color: #475569;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .complementario ul li a:hover {
+            color: #991b1b;
+        }
+        /* Suscripción */
+        .suscripcion {
+            background-color: #1e293b;
+            color: #ffffff;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .suscripcion h2 {
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+        }
+        .suscripcion form {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .suscripcion input[type="text"],
+        .suscripcion input[type="email"] {
+            padding: 10px 15px;
+            border: 1px solid #475569;
+            border-radius: 4px;
+            background-color: #0f172a;
+            color: #ffffff;
+            width: 250px;
+        }
+        .suscripcion input[type="submit"] {
+            padding: 10px 25px;
+            background-color: #991b1b;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        .suscripcion input[type="submit"]:hover {
+            background-color: #b91c1c;
+        }
+        /* Pie de página */
+        .piedepagina {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .piedepagina small {
+            display: block;
+            margin-bottom: 15px;
+            color: #f87171;
+            font-weight: bold;
+        }
+        .piedepagina nav ul {
+            justify-content: center;
+            gap: 30px;
+        }
+        .piedepagina nav ul li a {
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+        /* Redes Sociales */
+        .social {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 100;
+        }
+        .social a img {
+            width: 40px;
+            height: 40px;
+            background-color: #0f172a;
+            padding: 8px;
+            border-radius: 50%;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .social a:hover img {
+            transform: scale(1.1);
+            background-color: #991b1b;
+        }
+    </style>
+</head>
+<body> 
+
+<header class="encabezado" role="banner"> 	
+	<div class="contenedor"> 
+		<a href="#" class="logo"> 			
+			<img src="Imagen/iniciopro.JPG" alt="logotipo de prevención"> 		
+		</a> 		
+		<nav role="navigation"> 			
+			<ul> 				
+				<li><a href="#">Sustancias</a></li> 				
+				<li><a href="#">Factores de Riesgo</a></li> 				
+				<li><a href="#">Prevención</a></li> 			
+			</ul> 		
+		</nav> 	
+	</div> 
+</header> 
+
+<div class="presentacion"> 	
+	<div class="contenedor"> 
+		<div class="introduccion-presentacion"> 			
+			<h1>"Drogadicción"<br><span>"Prevención y Realidad"</span></h1> 			
+			<a href="#" class="aprender-mas">"MAS INFORMACION"</a> 		
+		</div> 		
+		<img src="Imagen/inicio.png" alt="Consciencia y apoyo"> 	
+	</div> 
+</div>     
+
+<section class="acceso-rapido"> 		
+	<div class="contenedor"> 
+		<h2>servicios</h2>              
+		<ul>                 				
+			<figure> 					
+				<a href="Nosotros.html"><img src="Imagen/icono1.png" alt="Nosotros"></a> 					
+				<figcaption><h3><a href="Nosotros.html">Nosotros</a></h3></figcaption> 				
+			</figure> 				
+			<figure> 					
+				<a href="Servicio.html"><img src="Imagen/icono2.png" alt="Servicio"></a> 					
+				<figcaption><h3><a href="Servicio.html">Servicio</a></h3></figcaption> 				
+			</figure> 				
+			<figure> 					
+				<a href="https://maps.google.com/"><img src="Imagen/icono3.png" alt="Ubicanos"></a> 					
+				<figcaption><h3><a href="https://maps.google.com/">Ubicanos</a></h3></figcaption> 				
+			</figure> 				
+			<figure> 					
+				<a href="Contactanos.html"><img src="Imagen/icono4.png" alt="Contactanos"></a> 					
+				<figcaption><h3><a href="Contactanos.html">Contactanos</a></h3></figcaption> 				
+			</figure>                
+		</ul> 		
+	</div> 	
+</section>      
+
+<div class="bloque-contenido"> 		
+	<div class="contenedor"> 			
+		<main class="articulos" role="main"> 				
+			<h2>INFORMACION Y SITUACION ACTUAL</h2> 				
+			<article> 					
+				<img src="Imagen/basura1.jpeg" alt="Información sobre adicciones"> 					
+				<h1><a href="#">"El impacto de las adicciones en la juventud"</a></h1> 					
+				<p>La drogadicción es una problemática de salud pública que afecta profundamente el tejido social, con un impacto crítico en el sector juvenil. El consumo de sustancias psicoactivas altera no solo el desarrollo neurológico y biológico de los adolescentes, sino también sus dinámicas educativas y familiares. Los entornos urbanos densamente poblados y la facilidad de acceso a diversas sustancias incrementan la vulnerabilidad de las comunidades, requiriendo estrategias de intervención inmediata.</p>                    
+				<p>En la actualidad, las dependencias de salud monitorean constantemente los patrones de consumo para diseñar campañas de mitigación eficaces. El uso de sustancias no se limita a un impacto individual; propicia un entorno de aislamiento y vulnerabilidad que deteriora el bienestar colectivo y exige una respuesta coordinada entre instituciones, escuelas y núcleos familiares.</p> 				
+			</article> 				
+			<article> 					
+				<img src="Imagen/basura2.JPG" alt="Causas del consumo"> 					
+				<h1><a href="#">"Causas y consecuencias individuales"</a></h1> 					
+				<p>Las causas del inicio en el consumo son multifactoriales, destacando la presión del entorno social, la falta de redes de apoyo emocional, problemas familiares y trastornos de salud mental no atendidos, como la depresión o la ansiedad. Asimismo, la falta de espacios recreativos y la desinformación sobre los efectos a largo plazo de las sustancias de diseño contribuyen de manera significativa al incremento de casos.</p>                    
+				<p>Las consecuencias se manifiestan de forma drástica en la salud física y psicológica, derivando en problemas cognitivos, afectaciones cardiovasculares y trastornos conductuales severos. A nivel social, esto se traduce en deserción escolar, inestabilidad laboral, fracturas familiares y una profunda desigualdad, limitando las oportunidades de desarrollo pleno para quienes padecen esta condición.</p> 				
+			</article> 				
+			<article> 			        
+				<img src="Imagen/basura3.JPG" alt="Panorama nacional"> 					
+				<h1><a href="#">"El panorama de las adicciones en el entorno urbano"</a></h1> 					
+				<p>Las grandes zonas metropolitanas enfrentan retos específicos debido a la complejidad de sus estructuras de distribución y la diversidad de realidades socioeconómicas. El consumo de sustancias tanto legales como ilegales ha mostrado transformaciones importantes en los últimos años, con una tendencia hacia el inicio en edades cada vez más tempranas y la diversificación de compuestos químicos altamente adictivos.</p>                    
+				<p>Las autoridades sanitarias vigilan el impacto de estas tendencias a través de centros comunitarios y encuestas de salud urbana. La combinación de factores como la exclusión social, la falta de oportunidades y el estrés propio de la vida citadina intensifican los niveles de riesgo, obligando a replantear los modelos tradicionales de prevención y tratamiento.</p> 				
+			</article>                
+			<article>                    
+				<h1><a href="#">"Estrategias de prevención y apoyo social"</a></h1>                    
+				<p>El pilar fundamental para combatir este fenómeno radica en la prevención integral, fundamentada en la educación temprana, la promoción del deporte y la creación de entornos comunitarios seguros. El fortalecimiento de las habilidades emocionales en el entorno escolar permite a los jóvenes desarrollar herramientas de resistencia ante la presión social y tomar decisiones conscientes sobre su bienestar.</p>                    
+				<p>Las consecuencias de no implementar políticas preventivas eficaces deterioran gravemente la seguridad y la economía comunitaria, elevando los costos en salud pública. Por el contrario, la inversión en programas de rehabilitación accesibles y libres de estigma social devuelve a las personas la posibilidad de reintegrarse de manera productiva y digna a la sociedad.</p>                
+			</article> 			
+		</main>            
+		
+		<aside class="complementario" role="complementary">         
+			<h2>"Mas informacion"</h2>         
+			<ul>            
+				<li><a href="#">Línea de la Vida y apoyo emocional</a></li>            
+				<li><a href="#">Centros de Integración Juvenil (CIJ)</a></li>            
+				<li><a href="#">Guía de prevención para padres de familia</a></li>            
+				<li><a href="#">Señales de alerta en el entorno escolar</a></li>            
+				<li><a href="#">Efectos de las sustancias en el sistema nervioso</a></li>            
+				<li><a href="#">Mitos y realidades sobre las adicciones</a></li>                                 
+			</ul>      
+		</aside>     
+	</div> 	
+</div> 
+
+<section class="suscripcion">    
+	<div class="contenedor">        
+		<h2>Solicita ayuda</h2>        
+		<form action="https://formspree.io/f/mzdlrybl" method="POST">            
+			<input type="text" name="nombre" placeholder="Ingresa tu nombre..." required>            
+			<input type="email" name="email" placeholder="Ingresa tu correo..." required>            
+			<input type="submit" name="valor" value="Registrate">        
+		</form>    
+	</div>
+</section> 
+
+<footer class="piedepagina" role="contentinfo">    
+	<div class="contenedor">        
+		<small>Copyright @ 2026 Las drogas te matan</small>        
+		<nav>            
+			<ul>                
+				<li><a href="#">Políticas del sitio</a></li>                
+				<li><a href="#">Preguntas frecuentes</a></li>                
+				<li><a href="#">Contactanos</a></li>            
+			</ul>        
+		</nav>    
+	</div>
+</footer>           
+
+<div class="social">    
+	<a href="https://www.facebook.com/?locale=es_LA" title="faceBook"><img src="Imagen/facebook.png" alt="facebook"></a>    
+	<a href="https://www.youtube.com/?app=desktop&hl=es" title="youtube"><img src="Imagen/youtube.png" alt="youtube"></a>    
+	<a href="https://x.com/?lang=es" title="X"><img src="Imagen/X.png" alt="X"></a>
+</div>  
+
+</body>
+</html>
